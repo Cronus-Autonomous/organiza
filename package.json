@@ -1,0 +1,34 @@
+{
+  "name": "organiza-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/health.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild src/handlers/health.ts --bundle --platform=node --target=node22 --outfile=dist/health.js",
+    "typecheck": "tsc --noEmit~"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cronus-Autonomous/organiza.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Cronus-Autonomous/organiza/issues"
+  },
+  "homepage": "https://github.com/Cronus-Autonomous/organiza#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.164",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "private": "true"
+}
