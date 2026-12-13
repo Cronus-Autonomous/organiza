@@ -6,7 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "esbuild src/handlers/health.ts --bundle --platform=node --target=node22 --outfile=dist/health.js",
-    "typecheck": "tsc --noEmit~"
+    "typecheck": "tsc --noEmit",
+    "build:dispatcher": "esbuild src/handlers/reminder-dispatcher.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/reminder-dispatcher.js",
+    "build:webhook": "esbuild src/handlers/whatsapp-webhook.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/index.js"
   },
   "repository": {
     "type": "git",
@@ -21,7 +23,11 @@
   },
   "homepage": "https://github.com/Cronus-Autonomous/organiza#readme",
   "dependencies": {
+    "@aws-sdk/client-scheduler": "^3.1185.0",
+    "@aws-sdk/client-secrets-manager": "^3.1184.0",
+    "@aws-sdk/client-sqs": "^3.1186.0",
     "@supabase/supabase-js": "^2.120.0",
+    "openai": "^7.69.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
